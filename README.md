@@ -22,9 +22,10 @@ Mesurer la fragilité des communes face à la disparition des services essentiel
 <!-- Une ligne par source envisagée, comme dans ta fiche projet. -->
 | Source | Type | Ce qu'elle apporte |
 | --- | --- | --- |
-| Base permanente des équipements (BPE), INSEE | CSV / Parquet | Présence ou absence de chaque service essentiel, par commune, de 2015 à 2025 |
-| Populations légales et grille communale de densité, INSEE | CSV / Excel | Nombre d'habitants et type de commune, pour pondérer l'indice et comparer des communes comparables |
-| Accessibilité potentielle localisée aux médecins généralistes (APL), DREES | Excel | Nombre de consultations accessibles par habitant, par commune (jusqu'en 2024) : précise l'indice pour la santé |
+| BPE en évolution 2015-2025, INSEE | Fichier CSV dans un zip, téléchargé par le code | Présence ou absence de chaque équipement, par commune |
+| Grille communale de densité 2025, INSEE | Fichier Excel, téléchargé par le code | Type de chaque commune (urbaine, intermédiaire, rurale) |
+| Populations des communes de l'Isère, geo.api.gouv.fr | API, interrogée par le code | Nombre d'habitants par commune |
+| APL des médecins généralistes, DREES | Fichier Excel, téléchargé à la main | Accès aux médecins par commune, de 2022 à 2024 |
 
 ## 3. L'organisation du dépôt
 
