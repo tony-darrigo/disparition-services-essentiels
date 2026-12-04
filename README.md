@@ -13,7 +13,7 @@ Mesurer la fragilité des communes face à la disparition des services essentiel
 ## 1. Le problème
 
 <!-- Reprends ta fiche projet : le contexte en 2 ou 3 phrases, la question centrale, l'utilisateur. -->
-- **Contexte** : Dans de nombreuses communes, les services essentiels disparaissent les uns après les autres : médecin, pharmacie, commerce alimentaire, poste, distributeur de billets. Par exemple, la France métropolitaine comptait 40 804 distributeurs de billets fin 2025, contre 42 578 un an plus tôt. Les collectivités ont des moyens limités et doivent choisir où intervenir.
+- **Contexte** : Dans de nombreuses communes, les services essentiels disparaissent les uns après les autres : médecin, pharmacie, commerce alimentaire, poste. En Isère, 17 communes ont perdu leur médecin généraliste entre 2020 et 2025, et 16 communes ont perdu leur dernier service essentiel. Les collectivités ont des moyens limités et doivent choisir où intervenir.
 - **Question centrale** : Comment repérer les communes les plus menacées par la disparition des services essentiels pour cibler les aides du département ?
 - **Utilisateur** : Les élus et le service aménagement du territoire d'un conseil départemental, chaque année, au moment de répartir les aides (maisons de santé, commerces multiservices, France Services).
 
@@ -43,12 +43,21 @@ Mesurer la fragilité des communes face à la disparition des services essentiel
 
 <!-- Les étapes de ton projet. La première est faite. Tu cocheras les suivantes une fois le module terminé, quand tu appliqueras chaque méthode à ton projet : remplace alors [ ] par [x]. -->
 - [x] Sujet choisi, dossiers créés, dépôt publié
-- [x] Collecte des données
+- [x] Requêtes SQL
+  - [x] Calcul de l'indice de fragilité (première version)
 - [ ] Requêtes SQL
 - [ ] Nettoyage et dataset final
 - [ ] Stockage en base
 - [ ] API
 - [ ] Analyse et tableau de bord
+
+## 5. La documentation
+
+| Document | Contenu |
+| --- | --- |
+| [Fiche projet](docs/fiche_projet.docx) | Le sujet, la question centrale, les sources et le planning |
+| [Services essentiels](docs/services_essentiels.md) | Les 6 services retenus, leurs codes BPE, les services écartés et les limites |
+| [Indice de fragilité](docs/indice_fragilite.md) | La formule, les choix de pondération, les niveaux, les résultats et les vérifications |
 
 ---
 Tony D'arrigo · Formation Data Analyst & IA · DataSuits
