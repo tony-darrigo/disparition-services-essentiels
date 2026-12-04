@@ -50,7 +50,7 @@ Le seuil se base sur la situation réelle, et pas seulement sur le score : Beauc
 ## Résultats clés
 
 - **175 communes fragiles** sur 512, soit **1 commune sur 3**.
-- **94 245 habitants** vivent dans une commune fragile, soit **7,3 %** de la population de l'Isère (1,9 % « en perte » et 5,4 % « sans service »).
+- **94 245 habitants** vivent dans une commune fragile, soit **7,3%** de la population de l'Isère (1,9% « en perte » et 5,4% « sans service »).
 - Les communes fragiles sont **très petites** : environ 540 habitants en moyenne.
 - **16 communes ont perdu leur dernier service** entre 2020 et 2025 (indice de 100).
 - **163 communes** n'ont aucun des 6 services en 2025 (172 en 2020).
