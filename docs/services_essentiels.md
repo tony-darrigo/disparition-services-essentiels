@@ -28,6 +28,8 @@ Ce document liste les services utilisés pour calculer l'indice de fragilité de
 - **Service postal** : bureau de poste (A206), relais poste (A207) ou agence postale (A208). Un seul des trois suffit.
 - Une commune **absente du fichier** pour un service n'a jamais eu ce service : elle est comptée comme « absent ».
 - Une commune **perd un service** si elle l'avait en 2020 et ne l'a plus en 2025.
+- On compte les **services perdus**, pas le solde : un service gagné ne compense pas un service perdu (une pharmacie qui arrive ne remplace pas un médecin qui part).
+- Le **taux de perte** d'un service = communes qui l'ont perdu entre 2020 et 2025 ÷ communes qui l'avaient en 2020.
 
 ## Services écartés et limites
 
@@ -37,3 +39,5 @@ Ce document liste les services utilisés pour calculer l'indice de fragilité de
 - **Hypermarché (B104)** : écarté, car il attire des clients de plusieurs communes et ne reflète pas un service de proximité.
 - **Autres commerces alimentaires (B210)** : écartés, car la catégorie est trop large et ne garantit pas de pouvoir faire ses courses.
 - **Centres et maisons de santé (D108, D113)** : pas comptés dans l'indice, mais gardés pour l'analyse. Ils peuvent expliquer pourquoi une commune garde un accès aux soins.
+- **Service postal** : un bureau de poste remplacé par une agence postale communale ou un relais poste compte toujours comme « service postal présent ». L'indice ne voit donc pas cette baisse de qualité du service (horaires réduits, moins d'opérations possibles).
+- **Présence, pas accessibilité** : la BPE indique si un service est présent **dans** la commune, pas s'il est accessible à proximité. Une commune sans médecin peut en avoir un à 5 minutes, dans la commune voisine.
