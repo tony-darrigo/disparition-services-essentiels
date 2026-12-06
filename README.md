@@ -43,13 +43,13 @@ Mesurer la fragilité des communes face à la disparition des services essentiel
 
 <!-- Les étapes de ton projet. La première est faite. Tu cocheras les suivantes une fois le module terminé, quand tu appliqueras chaque méthode à ton projet : remplace alors [ ] par [x]. -->
 - [x] Sujet choisi, dossiers créés, dépôt publié
+- [x] Collecte des données
 - [x] Requêtes SQL
-  - [x] Calcul de l'indice de fragilité (première version)
-- [ ] Requêtes SQL
-- [ ] Nettoyage et dataset final
+- [x] Nettoyage et dataset final
 - [ ] Stockage en base
 - [ ] API
 - [ ] Analyse et tableau de bord
+  - [x] Calcul de l'indice de fragilité et des niveaux
 
 ## 5. La documentation
 
@@ -58,6 +58,11 @@ Mesurer la fragilité des communes face à la disparition des services essentiel
 | [Fiche projet](docs/fiche_projet.docx) | Le sujet, la question centrale, les sources et le planning |
 | [Services essentiels](docs/services_essentiels.md) | Les 6 services retenus, leurs codes BPE, les services écartés et les limites |
 | [Indice de fragilité](docs/indice_fragilite.md) | La formule, les choix de pondération, les niveaux, les résultats et les vérifications |
+| [02_collecte](notebooks/02_collecte.ipynb) | Collecte des 4 sources (fichiers, API) |
+| [03_requetes](notebooks/03_requetes.ipynb) | Chargement dans MySQL et requêtes SQL sur les services |
+| [04_preparation](notebooks/04_preparation.ipynb) | Nettoyage, homogénéisation, jointure et contrôles : dataset final des 512 communes |
+| [05_indice](notebooks/05_indice.ipynb) | Taux de perte, indice de fragilité, niveaux et population concernée |
+| [pipeline.py](scripts/pipeline.py) | Le pipeline qui recrée le dataset final en une commande |
 
 ---
 Tony D'arrigo · Formation Data Analyst & IA · DataSuits
