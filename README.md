@@ -46,7 +46,7 @@ Mesurer la fragilité des communes face à la disparition des services essentiel
 - [x] Collecte des données
 - [x] Requêtes SQL
 - [x] Nettoyage et dataset final
-- [ ] Stockage en base
+- [x] Stockage en base
 - [ ] API
 - [ ] Analyse et tableau de bord
   - [x] Calcul de l'indice de fragilité et des niveaux
@@ -63,6 +63,10 @@ Mesurer la fragilité des communes face à la disparition des services essentiel
 | [04_preparation](notebooks/04_preparation.ipynb) | Nettoyage, homogénéisation, jointure et contrôles : dataset final des 512 communes |
 | [05_indice](notebooks/05_indice.ipynb) | Taux de perte, indice de fragilité, niveaux et population concernée |
 | [pipeline.py](scripts/pipeline.py) | Le pipeline qui recrée le dataset final en une commande |
+| [Dictionnaire de données](docs/dictionnaire_donnees.md) | Les 4 tables de la base, leurs colonnes, le schéma et les décisions prises |
+| [06_base](notebooks/06_base.ipynb) | Modélisation, création, alimentation et contrôle de la base MySQL |
+| [creer_tables.sql](sql/creer_tables.sql) | La création de la base fragilite_isere et de ses 4 tables |
+| [charger_base.py](scripts/charger_base.py) | Le script qui reconstruit et contrôle la base en une commande |
 
 ---
 Tony D'arrigo · Formation Data Analyst & IA · DataSuits
