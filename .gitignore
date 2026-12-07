@@ -18,3 +18,4 @@ data/processed/*
 !data/processed/.gitkeep
 *.parquet
 *.log
+api/.serveur.pid

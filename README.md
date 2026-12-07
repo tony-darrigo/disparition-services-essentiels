@@ -47,7 +47,7 @@ Mesurer la fragilité des communes face à la disparition des services essentiel
 - [x] Requêtes SQL
 - [x] Nettoyage et dataset final
 - [x] Stockage en base
-- [ ] API
+- [x] API
 - [ ] Analyse et tableau de bord
   - [x] Calcul de l'indice de fragilité et des niveaux
 
@@ -67,6 +67,8 @@ Mesurer la fragilité des communes face à la disparition des services essentiel
 | [06_base](notebooks/06_base.ipynb) | Modélisation, création, alimentation et contrôle de la base MySQL |
 | [creer_tables.sql](sql/creer_tables.sql) | La création de la base fragilite_isere et de ses 4 tables |
 | [charger_base.py](scripts/charger_base.py) | Le script qui reconstruit et contrôle la base en une commande |
+| [07_api](notebooks/07_api.ipynb) | Démarrage et tests de l'API |
+| [API](api/README.md) | Le mode d'emploi de l'API : lancement, clé, routes et sécurité |
 
 ---
 Tony D'arrigo · Formation Data Analyst & IA · DataSuits
