@@ -23,6 +23,8 @@ CREATE TABLE communes (
   population         INT           NOT NULL CHECK (population >= 0),
   id_type            INT           NOT NULL,                                      -- même type que types_commune.id_type
   apl_medecins       DECIMAL(5,3)  NOT NULL CHECK (apl_medecins >= 0),
+  latitude           DECIMAL(8,6)  NOT NULL CHECK (latitude BETWEEN 44.5 AND 46.0),
+  longitude          DECIMAL(8,6)  NOT NULL CHECK (longitude BETWEEN 4.5 AND 6.5),
   nb_services_2020   INT           NOT NULL CHECK (nb_services_2020 BETWEEN 0 AND 6),
   nb_services_2025   INT           NOT NULL CHECK (nb_services_2025 BETWEEN 0 AND 6),
   nb_services_perdus INT           NOT NULL CHECK (nb_services_perdus BETWEEN 0 AND 6),

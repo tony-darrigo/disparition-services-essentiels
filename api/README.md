@@ -18,7 +18,7 @@ Chaque demande apporte la clé d'API dans l'en-tête `X-API-Key`. La clé est ra
 | --- | --- | --- | --- |
 | GET | `/` | aucun | un message d'accueil |
 | GET | `/services` | aucun | les 6 services essentiels de l'indice |
-| GET | `/communes/{code_commune}` | le code INSEE, dans le chemin | une commune : services, indice et niveau (404 si inconnue) |
+| GET | `/communes/{code_commune}` | le code INSEE, dans le chemin | une commune : services, indice, niveau et coordonnées (404 si inconnue) |
 | GET | `/communes` | `niveau`, `type_commune` (facultatifs) | les communes, de la plus fragile à la moins fragile |
 | GET | `/kpi/population-fragile` | aucun | communes, population et part de la population par niveau |
 | GET | `/kpi/taux-perte` | aucun | taux de perte de chaque service entre 2020 et 2025 |

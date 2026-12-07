@@ -35,6 +35,8 @@ La base est créée par `sql/creer_tables.sql` et remplie par `notebooks/06_base
 | nb_services_perdus | INT | obligatoire, entre 0 et 6 | Services présents en 2020 et absents en 2025 | Calculé (`05_indice`) |
 | indice_fragilite | DECIMAL(4,1) | obligatoire, entre 0 et 100 | Indice de fragilité (voir `indice_fragilite.md`) | Calculé (`05_indice`) |
 | niveau | VARCHAR(30) | obligatoire | Non fragile, Fragile – sans service ou Fragile – en perte | Calculé (`05_indice`) |
+| latitude | DECIMAL(8,6) | obligatoire, entre 44,5 et 46 | Latitude du centre de la commune | geo.api.gouv.fr |
+| longitude | DECIMAL(8,6) | obligatoire, entre 4,5 et 6,5 | Longitude du centre de la commune | geo.api.gouv.fr |
 
 ## Table `presences` : une ligne par commune et par service (1 358 lignes)
 

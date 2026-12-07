@@ -29,6 +29,7 @@ app = FastAPI(
 # Les colonnes renvoyées pour une commune (le type est traduit de son numéro vers son libellé)
 COLONNES_COMMUNE = """
     c.code_commune, c.nom, c.population, t.libelle AS type_commune, c.apl_medecins,
+    c.latitude, c.longitude,
     c.nb_services_2020, c.nb_services_2025, c.nb_services_perdus, c.indice_fragilite, c.niveau
 """
 
@@ -48,7 +49,7 @@ def services():
 # 2. Une ligne précise, ou 404
 @app.get("/communes/{code_commune}", tags=["Communes"], summary="Une commune, à partir de son code INSEE")
 def une_commune(code_commune: str):
-    """Les services, l'indice de fragilité et le niveau d'une commune (ex. 38001)."""
+    """Les services, l'indice de fragilité, le niveau et les coordonnées d'une commune (ex. 38001)."""
     resultat = lire(f"""
         SELECT {COLONNES_COMMUNE}
         FROM communes c JOIN types_commune t ON c.id_type = t.id_type

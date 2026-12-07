@@ -64,8 +64,8 @@ def charger(base):
 
     communes_table = communes.merge(types_base, left_on="type_commune", right_on="libelle")
     communes_table = communes_table[["code_commune", "nom", "population", "id_type", "apl_medecins",
-                                     "nb_services_2020", "nb_services_2025", "nb_services_perdus",
-                                     "indice_fragilite", "niveau"]]
+                                     "latitude", "longitude", "nb_services_2020", "nb_services_2025",
+                                     "nb_services_perdus", "indice_fragilite", "niveau"]]
     communes_table.to_sql("communes", base, if_exists="append", index=False)
 
     presences_table = presences.merge(services_base, left_on="service", right_on="nom_service")

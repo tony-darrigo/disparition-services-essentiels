@@ -20,12 +20,14 @@ journal = logging.getLogger("pipeline")
 
 
 def charger():
-    """Lit mes 3 sources : la table des services (résultat SQL), la grille de densité et l'APL."""
+    """Lit mes 4 sources : la table des services (résultat SQL), la grille de densité, l'APL et les coordonnées"""
     services = pd.read_csv(PROCESSED + "services_communes_2020_2025.csv", dtype={"code": str})
     grille = pd.read_excel(RAW + "grille_densite_2025.xlsx", sheet_name="Maille communale", skiprows=4, dtype={"CODGEO": str})
     apl = pd.read_excel(RAW + "apl_medecins_generalistes.xlsx", sheet_name="APL 2024", skiprows=8)
-    journal.info(f"Chargement : {len(services)} communes (services), {len(grille)} lignes (grille), {len(apl)} lignes (APL)")
-    return services, grille, apl
+    coordonnees = pd.read_json(RAW + "coordonnees_communes_38.json", dtype={"code": str})
+    journal.info(f"Chargement : {len(services)} communes (services), {len(grille)} lignes (grille), "
+                 f"{len(apl)} lignes (APL), {len(coordonnees)} communes (coordonnées)")
+    return services, grille, apl, coordonnees
 
 
 def nettoyer(source, colonne_code):
@@ -59,17 +61,26 @@ def homogeneiser_services(services):
     services = services.rename(columns={"code": "code_commune"})
     return services
 
+    
+def homogeneiser_coordonnees(coordonnees):
+    """Recette 8 : latitude et longitude extraites du format GeoJSON [longitude, latitude]."""
+    coordonnees["longitude"] = coordonnees["centre"].str.get("coordinates").str.get(0)
+    coordonnees["latitude"] = coordonnees["centre"].str.get("coordinates").str.get(1)
+    coordonnees = coordonnees.rename(columns={"code": "code_commune"})
+    return coordonnees[["code_commune", "latitude", "longitude"]]
 
-def assembler(services, grille, apl):
-    """Recette 9 : jointure des 3 sources sur le code commune (left : on garde les 512 communes)."""
+
+def assembler(services, grille, apl, coordonnees):
+    """Recette 9 : jointure des 4 sources sur le code commune (left : on garde les 512 communes)."""
     donnees = services.merge(grille, on="code_commune", how="left")
     donnees = donnees.merge(apl, on="code_commune", how="left")
+    donnees = donnees.merge(coordonnees, on="code_commune", how="left")
     journal.info(f"Jointure : {len(services)} lignes avant, {len(donnees)} lignes après")
     return donnees
 
 
 def controler(donnees):
-    """Recette 9 : les 5 contrôles qualité. Le pipeline s'arrête si l'un d'eux échoue."""
+    """Recette 9 : les 6 contrôles qualité. Le pipeline s'arrête si l'un d'eux échoue."""
     controles = {
         "volume : 512 communes": len(donnees) == 512,
         "unicité : une seule ligne par commune": donnees.duplicated(subset=["code_commune"]).sum() == 0,
@@ -77,6 +88,8 @@ def controler(donnees):
         "types : l'APL est un nombre": str(donnees["apl_medecins"].dtype) == "float64",
         "cohérence : entre 0 et 6 services": donnees["nb_services_2020"].between(0, 6).all()
                                              and donnees["nb_services_2025"].between(0, 6).all(),
+        "cohérence : coordonnées en Isère": donnees["latitude"].between(44.5, 46.0).all()
+                                            and donnees["longitude"].between(4.5, 6.5).all(),
     }
     for nom, resultat in controles.items():
         if resultat:
@@ -103,11 +116,12 @@ def enregistrer(donnees):
 def lancer():
     """Enchaîne toutes les étapes, dans l'ordre."""
     journal.info("Début du pipeline")
-    services, grille, apl = charger()
+    services, grille, apl, coordonnees = charger()
     grille = homogeneiser_grille(nettoyer(grille, "CODGEO"))
     apl = homogeneiser_apl(nettoyer(apl, "Code commune INSEE"))
     services = homogeneiser_services(services)
-    donnees = assembler(services, grille, apl)
+    coordonnees = homogeneiser_coordonnees(coordonnees)
+    donnees = assembler(services, grille, apl, coordonnees)
     controler(donnees)
     enregistrer(donnees)
     journal.info("Fin du pipeline")
