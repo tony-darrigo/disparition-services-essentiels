@@ -36,7 +36,7 @@ Mesurer la fragilité des communes face à la disparition des services essentiel
 - `scripts/` : les scripts Python du projet
 - `sql/` : les requêtes SQL
 - `api/` : l'API du projet
-- `dashboard/` : le rapport Power BI et ses captures d'écran
+- `dashboard/` : la capture et la documentation du rapport Power BI (le fichier `.pbix` est fourni avec le rendu)
 - `docs/` : la fiche projet et les documents du projet
 
 ## 4. L'avancement
@@ -48,10 +48,20 @@ Mesurer la fragilité des communes face à la disparition des services essentiel
 - [x] Nettoyage et dataset final
 - [x] Stockage en base
 - [x] API
-- [ ] Analyse et tableau de bord
+- [x] Analyse et tableau de bord
   - [x] Calcul de l'indice de fragilité et des niveaux
+  - [x] Tableau de bord Power BI alimenté par l'API
 
-## 5. La documentation
+## 5. Les résultats
+
+![Tableau de bord](dashboard/apercu_tableau_de_bord.png)
+
+- **175 communes sur 512** sont fragiles (1 sur 3), où vivent **94 245 habitants** (7,3% de la population de l'Isère).
+- La fragilité est **rurale** : 18,4% de la population des communes rurales vit dans une commune fragile, contre aucune commune urbaine dense.
+- Les services les plus touchés entre 2020 et 2025 sont la **boulangerie (8,8%)**, le **médecin généraliste (8,3%)** et le **commerce alimentaire (8,2%)**.
+- **16 communes** ont perdu leur dernier service essentiel.
+
+## 6. La documentation
 
 | Document | Contenu |
 | --- | --- |
@@ -69,6 +79,7 @@ Mesurer la fragilité des communes face à la disparition des services essentiel
 | [charger_base.py](scripts/charger_base.py) | Le script qui reconstruit et contrôle la base en une commande |
 | [07_api](notebooks/07_api.ipynb) | Démarrage et tests de l'API |
 | [API](api/README.md) | Le mode d'emploi de l'API : lancement, clé, routes et sécurité |
+| [Tableau de bord](dashboard/README.md) | Le rapport Power BI : sources, mesures DAX, visuels, résultats et limites |
 
 ---
 Tony D'arrigo · Formation Data Analyst & IA · DataSuits

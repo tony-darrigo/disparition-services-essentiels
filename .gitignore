@@ -19,3 +19,4 @@ data/processed/*
 *.parquet
 *.log
 api/.serveur.pid
+*.pbix
