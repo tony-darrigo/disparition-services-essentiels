@@ -28,26 +28,62 @@ Le rapport est alimenté par **l'API du projet** (`api/`), et non directement pa
 
 **Modèle** : `latitude` et `longitude` sont classées dans les catégories de données *Latitude* et *Longitude* pour la carte, et `code_commune` est en *Ne pas résumer*.
 
-**Pourquoi la route `/kpi/population-fragile` n'est pas chargée** : elle renvoie un chiffre déjà calculé, qui resterait figé quel que soit le filtre. Les chiffres clés sont donc recalculés par des mesures DAX, qui réagissent aux segments. La route sert de **contrôle** : la mesure doit retrouver la même valeur (94 245).
+**Pourquoi la route `/kpi/population-fragile` n'est pas chargée** : elle renvoie un chiffre déjà calculé, qui resterait figé quel que soit le filtre. Les chiffres clés sont donc recalculés par des mesures DAX, qui réagissent aux segments. La route sert de **contrôle** : la mesure doit retrouver la même valeur (94 245). C'est ce contrôle qui a permis de repérer, puis de corriger, une erreur de mesure avec le segment « Niveau » (voir « Mesures DAX »).
 
 ## Mesures DAX
 
-| Mesure | Formule | Valeur sans filtre |
-|---|---|---|
-| Nombre de communes | `COUNTROWS(communes)` | 512 |
-| Communes fragiles | `CALCULATE(COUNTROWS(communes), communes[niveau] <> "Non fragile")` | 175 |
-| Population fragile | `CALCULATE(SUM(communes[population]), communes[niveau] <> "Non fragile")` | 94 245 |
-| Part population fragile | `DIVIDE([Population fragile], SUM(communes[population]))` | 7,3 % |
-| Communes dernier service perdu | `CALCULATE(COUNTROWS(communes), communes[nb_services_2025] = 0, communes[nb_services_perdus] > 0)` | 16 |
+```dax
+Nombre de communes = COUNTROWS(communes)
 
-**Validation croisée** : ces valeurs sont identiques à celles du notebook `05_indice`, de la base MySQL et de l'API. Les 16 communes ayant perdu leur dernier service sont aussi exactement les communes dont l'indice vaut 100, ce qui confirme la formule de l'indice.
+Communes fragiles =
+COALESCE(
+    CALCULATE(COUNTROWS(communes), KEEPFILTERS(communes[niveau] <> "Non fragile")),
+    0
+)
+
+Population fragile =
+COALESCE(
+    CALCULATE(SUM(communes[population]), KEEPFILTERS(communes[niveau] <> "Non fragile")),
+    0
+)
+
+Part population fragile =
+COALESCE(
+    DIVIDE([Population fragile], CALCULATE(SUM(communes[population]), REMOVEFILTERS(communes[niveau]))),
+    0
+)
+
+Communes passées à zéro service =
+COALESCE(
+    CALCULATE(COUNTROWS(communes), communes[nb_services_2025] = 0, communes[nb_services_perdus] > 0),
+    0
+)
+```
+
+Trois fonctions évitent des erreurs d'affichage :
+- **`KEEPFILTERS`** : dans `CALCULATE`, un filtre sur la colonne `niveau` **remplace** le filtre du segment « Niveau » au lieu de s'y ajouter. Sans `KEEPFILTERS`, le segment « Fragile – en perte » affichait toujours 175 communes, et une part de 383,7 %.
+- **`REMOVEFILTERS(communes[niveau])`** : la part est toujours calculée sur la population de **tous** les niveaux. Le filtre sur le type de commune, lui, reste appliqué : avec « Rural », on obtient la part de la population **rurale**.
+- **`COALESCE(…, 0)`** : affiche 0 au lieu d'une case vide quand aucune commune ne correspond (par exemple « Urbain dense »).
+
+### Vérification avec les segments
+
+| Filtre | Communes fragiles | Habitants | Part | Zéro service |
+| --- | --- | --- | --- | --- |
+| Aucun | 175 | 94 245 | 7,3 % | 16 |
+| Fragile – en perte | 28 | 24 561 | 1,9 % | 16 |
+| Fragile – sans service | 147 | 69 684 | 5,4 % | 0 |
+| Rural | 163 | 81 842 | 18,4 % | 15 |
+| Urbain intermédiaire | 12 | 12 403 | 2,4 % | 1 |
+| Urbain dense | 0 | 0 | 0,0 % | 0 |
+
+**Validation croisée** : ces valeurs sont identiques à celles de `05_indice` et de l'API (`/kpi/population-fragile`). Les totaux se recoupent (163 + 12 = 175 communes, 81 842 + 12 403 = 94 245 habitants). Les 16 communes passées à zéro service sont exactement celles dont l'indice vaut 100, ce qui confirme la formule de l'indice.
 
 ## Visuels et choix
 
 | Visuel | Contenu | Choix |
 |---|---|---|
 | 2 segments | Niveau, Type de commune | Vignettes horizontales, compactes |
-| 5 cartes KPI | Communes fragiles, habitants concernés, part de la population, dernier service perdu, boulangeries perdues | Titres courts, valeurs recalculées selon les filtres (sauf la carte boulangeries) |
+| 5 cartes KPI | Communes fragiles, habitants concernés, part de la population, communes passées à zéro service, boulangeries perdues | Titres courts, valeurs recalculées selon les filtres (sauf la carte boulangeries) |
 | Carte Azure Maps | Les 512 communes colorées par niveau, taille selon la population | Fond gris clair pour faire ressortir les communes fragiles |
 | Barres horizontales | Taux de perte par service | Triées par ordre décroissant, avec étiquettes |
 | Barres empilées à 100 % | Niveau de fragilité par type de commune | 100 % plutôt que des valeurs brutes : les communes rurales sont bien plus nombreuses, on compare donc des **proportions** |
@@ -58,7 +94,7 @@ Le rapport est alimenté par **l'API du projet** (`api/`), et non directement pa
 ## Ce que montre le rapport
 
 - **175 communes sur 512** (1 sur 3) sont fragiles, où vivent **94 245 habitants** (7,3 % de la population de l'Isère).
-- La fragilité est **rurale** : avec le filtre *Rural*, la part de la population en commune fragile passe à **18,4 %**, soit 2,5 fois la moyenne départementale. Aucune commune urbaine dense n'est fragile.
+- La fragilité est **rurale** : avec le filtre *Rural*, la part de la population en commune fragile passe à **18,4 %**, contre **2,4 %** dans les communes urbaines intermédiaires et **0 %** dans les communes urbaines denses.
 - Deux zones ressortent sur la carte : le **nord-ouest** (Bas-Dauphiné, Bièvre) et le **sud** (Trièves, Matheysine).
 - Les services les plus touchés sont la **boulangerie (8,8 %)**, le **médecin généraliste (8,3 %)** et le **commerce alimentaire (8,2 %)**.
 - **16 communes** ont perdu leur dernier service entre 2020 et 2025, dont une commune urbaine intermédiaire (Champagnier, 1 557 habitants).
@@ -76,4 +112,4 @@ Le rapport est alimenté par **l'API du projet** (`api/`), et non directement pa
 2. Dans Power BI Desktop : Obtenir les données > Web > Avancé, avec l'URL `http://127.0.0.1:8000/communes` et l'en-tête `X-API-Key` = valeur de `API_CLE` du `.env`.
 3. Convertir en table, développer les colonnes et typer comme décrit plus haut.
 4. Répéter avec `http://127.0.0.1:8000/kpi/taux-perte`.
-5. Créer les mesures DAX du tableau ci-dessus, puis les visuels.
+5. Créer les mesures DAX ci-dessus, puis les visuels.
