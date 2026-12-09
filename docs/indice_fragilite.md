@@ -23,6 +23,8 @@ Un service gagné ne compense pas un service perdu : une pharmacie qui arrive ne
 
 La situation actuelle pèse plus que la dynamique, pour **ne pas oublier les communes qui n'ont déjà plus aucun service**. Si les pertes pesaient plus, on mettrait surtout en avant les communes qui avaient des services, et les petites communes rurales sans service depuis longtemps passeraient au second plan.
 
+**Test de sensibilité** : avec d'autres pondérations, le nombre de communes fragiles change peu (184 en 50/50, 175 en 60/40, 174 en 70/30). Le choix 60/40 ne fabrique pas le résultat, il le précise à la marge (détail dans `05_indice`).
+
 ## Pourquoi B est une proportion
 
 Perdre 1 service n'a pas le même poids selon ce que la commune avait :
@@ -33,6 +35,16 @@ Diviser par 6 aurait donné le même score aux deux communes.
 
 Conséquence assumée : une commune qui perd **son dernier service** obtient 100. C'est l'alerte maximale, et c'est le moment où l'aide du Département peut encore avoir un effet.
 
+## Pourquoi l'accès aux médecins (APL) n'est pas dans l'indice
+
+La fiche projet prévoyait d'intégrer l'APL (DREES) à l'indice. Il a été écarté du calcul pour trois raisons :
+
+- **Il ne concerne qu'un seul service sur six.** L'ajouter donnerait un double poids à la santé, déjà comptée avec le médecin et la pharmacie.
+- **Il n'a pas de dynamique.** Il est utilisé pour une seule année (2024), alors que l'indice mesure aussi les pertes entre 2020 et 2025.
+- **Il ne se mesure pas sur la même échelle.** C'est un nombre de consultations par habitant, alors que les autres éléments comptent la présence de services. Les combiner demanderait un choix de pondération supplémentaire, difficile à justifier.
+
+L'APL sert donc de **validation externe** : les communes fragiles ont un APL moyen de 2,35, contre 3,11 pour les communes non fragiles, et 63% d'entre elles sont sous le seuil de 2,5 consultations par an et par habitant, contre 32% des communes non fragiles (détail dans `05_indice`). Il complète aussi la limite « présence, pas accessibilité » : contrairement à la BPE, il tient compte des médecins des communes voisines.
+
 ## Niveaux de fragilité
 
 | Niveau | Règle | Communes |
@@ -40,6 +52,8 @@ Conséquence assumée : une commune qui perd **son dernier service** obtient 100
 | **Fragile – en perte** | indice ≥ 60 **et** au moins un service perdu | 28 |
 | **Fragile – sans service** | indice ≥ 60 **et** aucun service perdu (aucun service ni en 2020 ni en 2025) | 147 |
 | **Non fragile** | indice < 60 | 337 |
+
+**Pourquoi le seuil de 60 ?** C'est exactement le score d'une commune qui n'a **aucun service** et n'en a perdu aucun (0,6 × 1 + 0,4 × 0 = 0,6). Être « fragile » veut donc dire être **aussi mal ou plus mal loti qu'une commune sans aucun service**. Le seuil n'est pas choisi pour obtenir un nombre de communes : il découle de la formule.
 
 Les deux groupes fragiles **ne sont pas hiérarchisés**. Ils n'appellent pas le même type d'aide :
 - **en perte** : agir vite (aider une reprise, soutenir le dernier commerce, attirer un médecin) ;
@@ -72,7 +86,7 @@ Le seuil se base sur la situation réelle, et pas seulement sur le score : Beauc
 - **Peu de valeurs possibles** : avec 6 services et au plus 2 pertes, beaucoup de communes ont exactement le même score. L'indice classe des groupes de communes plus qu'il ne départage chaque commune.
 - **Un même score peut recouvrir des situations différentes** (exemple : 60). Le détail des services doit toujours accompagner l'indice.
 - **Très petites communes** : une seule fermeture peut faire passer une commune de 60 à 100.
-- **Le seuil de 60 est un choix**, pas une vérité : un autre seuil changerait le nombre de communes fragiles (246 au seuil de 50).
+- **Le seuil découle de la pondération** : avec un seuil fixé à 50, sans changer la formule, 246 communes seraient fragiles. Ce seuil n'aurait plus de sens précis, puisqu'il ne correspondrait plus au score d'une commune sans service.
 - **Population actuelle**, pas celle de 2020.
 - **Présence, pas accessibilité** : une commune sans médecin peut en avoir un à 5 minutes, dans la commune voisine.
 - **Service postal** : le remplacement d'un bureau de poste par une agence postale communale n'est pas vu comme une perte.
