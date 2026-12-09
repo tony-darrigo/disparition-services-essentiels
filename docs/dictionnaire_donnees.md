@@ -1,7 +1,7 @@
 # Dictionnaire de données · base `fragilite_isere`
 
 Une ligne par colonne : son nom, son type, ses règles, ce qu'elle veut dire, et d'où elle vient.
-La base est créée par `sql/creer_tables.sql` et remplie par `notebooks/06_base.ipynb`.
+La base est créée par `sql/creer_tables.sql` et remplie par `notebooks/06_base.ipynb` (étape par étape), ou par `scripts/charger_base.py` (en une seule commande, avec les contrôles).
 
 ## Schéma de la base
 
@@ -30,13 +30,13 @@ La base est créée par `sql/creer_tables.sql` et remplie par `notebooks/06_base
 | population | INT | obligatoire, ≥ 0 | Population actuelle de la commune | geo.api.gouv.fr |
 | id_type | INT | obligatoire, clé étrangère → `types_commune` | Type de la commune | Grille communale de densité 2025, INSEE |
 | apl_medecins | DECIMAL(5,3) | obligatoire, ≥ 0 | Accessibilité potentielle localisée aux médecins généralistes (consultations accessibles par habitant et par an) | APL 2024, DREES |
+| latitude | DECIMAL(8,6) | obligatoire, entre 44,5 et 46 | Latitude du centre de la commune | geo.api.gouv.fr |
+| longitude | DECIMAL(8,6) | obligatoire, entre 4,5 et 6,5 | Longitude du centre de la commune | geo.api.gouv.fr |
 | nb_services_2020 | INT | obligatoire, entre 0 et 6 | Nombre des 6 services présents en 2020 | Calculé à partir de la BPE (`03_requetes`) |
 | nb_services_2025 | INT | obligatoire, entre 0 et 6 | Nombre des 6 services présents en 2025 | Calculé à partir de la BPE (`03_requetes`) |
 | nb_services_perdus | INT | obligatoire, entre 0 et 6 | Services présents en 2020 et absents en 2025 | Calculé (`05_indice`) |
 | indice_fragilite | DECIMAL(4,1) | obligatoire, entre 0 et 100 | Indice de fragilité (voir `indice_fragilite.md`) | Calculé (`05_indice`) |
 | niveau | VARCHAR(30) | obligatoire | Non fragile, Fragile – sans service ou Fragile – en perte | Calculé (`05_indice`) |
-| latitude | DECIMAL(8,6) | obligatoire, entre 44,5 et 46 | Latitude du centre de la commune | geo.api.gouv.fr |
-| longitude | DECIMAL(8,6) | obligatoire, entre 4,5 et 6,5 | Longitude du centre de la commune | geo.api.gouv.fr |
 
 ## Table `presences` : une ligne par commune et par service (1 358 lignes)
 
@@ -59,3 +59,4 @@ Une commune qui n'a jamais eu un service n'a pas de ligne pour ce service : elle
 - **Pourquoi stocker des résultats calculés ?** Le nombre de services, l'indice et le niveau peuvent être recalculés à partir des présences. Ils sont stockés pour que l'API et le tableau de bord les lisent directement, sans refaire le calcul. Ce sont des résultats d'analyse produits par `05_indice`, jamais saisis à la main.
 - **Le niveau** a seulement 3 valeurs possibles. Il pourrait avoir sa propre table, comme le type de commune. Il est gardé en texte, parce que c'est un résultat recalculé à chaque lancement de `05_indice`, et non une donnée source.
 - **Données personnelles : non.** Toutes les données décrivent des communes, et viennent de sources publiques en open data (INSEE, DREES, geo.api.gouv.fr). La fiche RGPD n'est pas nécessaire.
+- **Pourquoi une deuxième base, `services_38` ?** C'est la base **de travail** de la séquence 3 (`03_requetes`) : elle contient la BPE brute de l'Isère et a servi aux requêtes d'exploration. Elle n'est pas modélisée. Seule `fragilite_isere` est la base finale, lue par l'API et le tableau de bord.

@@ -4,13 +4,22 @@ Elle met à disposition les communes de l'Isère, leurs services essentiels, leu
 
 ## Lancer l'API
 
-Notebook `notebooks/07_api.ipynb`, cellule `demarrer()`. L'API répond sur http://127.0.0.1:8000, et sa documentation interactive est sur http://127.0.0.1:8000/docs.
+Prérequis : MySQL démarré, et la base `fragilite_isere` remplie (`07_api` le vérifie, et la reconstruit si elle est vide).
 
-La base `fragilite_isere` doit être remplie : sinon, lancer `%run ../scripts/charger_base.py`.
+Notebook `notebooks/07_api.ipynb`, cellule `demarrer()`. L'API répond sur http://127.0.0.1:8000, et sa documentation interactive est sur http://127.0.0.1:8000/docs.
 
 ## S'authentifier
 
-Chaque demande apporte la clé d'API dans l'en-tête `X-API-Key`. La clé est rangée dans le fichier `.env`, qui ne part jamais sur GitHub.
+Chaque demande apporte la clé d'API dans l'en-tête `X-API-Key`. Sans elle, l'API répond 401.
+
+L'API lit deux variables dans le fichier `.env`, à la racine du projet. Elles sont créées automatiquement par `07_api` (partie 1) :
+
+| Variable | Rôle |
+| --- | --- |
+| `API_CLE` | La clé que chaque demande doit apporter |
+| `MYSQL_ANALYSTE_MOT_DE_PASSE` | Le mot de passe du compte MySQL `analyste`, en lecture seule, avec lequel l'API lit la base |
+
+Le `.env` ne part jamais sur GitHub. Le fichier `.env.exemple` montre les noms des variables, sans leurs valeurs.
 
 ## Les routes
 
