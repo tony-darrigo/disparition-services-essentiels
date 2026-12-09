@@ -51,7 +51,7 @@ Le rapport est alimenté par **l'API du projet** (`api/`), et non directement pa
 | Carte Azure Maps | Les 512 communes colorées par niveau, taille selon la population | Fond gris clair pour faire ressortir les communes fragiles |
 | Barres horizontales | Taux de perte par service | Triées par ordre décroissant, avec étiquettes |
 | Barres empilées à 100 % | Niveau de fragilité par type de commune | 100 % plutôt que des valeurs brutes : les communes rurales sont bien plus nombreuses, on compare donc des **proportions** |
-| Tableau | Les 175 communes fragiles | Trié par indice décroissant ; barres de données sur une **échelle fixe de 0 à 100**, pour qu'une commune à 60 ne paraisse pas « vide » |
+| Tableau | Les 175 communes fragiles | Trié par indice décroissant ; barres de données sur une **échelle fixe de 0 à 100**, pour qu'une commune à 60 ne paraisse pas « vide » ; une colonne « Accès médecins (APL) », hors indice, en lecture complémentaire (voir `docs/indice_fragilite.md`) |
 
 **Couleurs** : un niveau garde la même couleur dans tout le rapport (rouge = fragile en perte, orange = fragile sans service, gris = non fragile).
 
