@@ -10,6 +10,7 @@ L'indice de fragilité aide le Département de l'Isère à **repérer les commun
 - **Populations des communes** (geo.api.gouv.fr) : nom et population actuelle des 512 communes de l'Isère.
 - **6 services essentiels** : médecin généraliste, pharmacie, boulangerie, commerce alimentaire, service postal, station-service (détail dans `services_essentiels.md`).
 - **Période : 2020-2025.** Le médecin et la pharmacie n'ont pas de données en 2015.
+- **APL des médecins généralistes 2024 (DREES)** : n'entre pas dans le calcul de l'indice. Il sert seulement à le **valider** (voir « Pourquoi l'accès aux médecins (APL) n'est pas dans l'indice »).
 
 ## Formule
 
@@ -19,7 +20,7 @@ L'indice de fragilité aide le Département de l'Isère à **repérer les commun
 
 Un service gagné ne compense pas un service perdu : une pharmacie qui arrive ne remplace pas un médecin qui part. On compte donc les **pertes**, pas le solde.
 
-## Pourquoi 60% / 40%
+## Pourquoi 60 % / 40 %
 
 La situation actuelle pèse plus que la dynamique, pour **ne pas oublier les communes qui n'ont déjà plus aucun service**. Si les pertes pesaient plus, on mettrait surtout en avant les communes qui avaient des services, et les petites communes rurales sans service depuis longtemps passeraient au second plan.
 
@@ -43,7 +44,9 @@ La fiche projet prévoyait d'intégrer l'APL (DREES) à l'indice. Il a été éc
 - **Il n'a pas de dynamique.** Il est utilisé pour une seule année (2024), alors que l'indice mesure aussi les pertes entre 2020 et 2025.
 - **Il ne se mesure pas sur la même échelle.** C'est un nombre de consultations par habitant, alors que les autres éléments comptent la présence de services. Les combiner demanderait un choix de pondération supplémentaire, difficile à justifier.
 
-L'APL sert donc de **validation externe** : les communes fragiles ont un APL moyen de 2,35, contre 3,11 pour les communes non fragiles, et 63% d'entre elles sont sous le seuil de 2,5 consultations par an et par habitant, contre 32% des communes non fragiles (détail dans `05_indice`). Il complète aussi la limite « présence, pas accessibilité » : contrairement à la BPE, il tient compte des médecins des communes voisines.
+L'APL sert donc de **validation externe** : les communes fragiles ont un APL moyen de 2,35, contre 3,11 pour les communes non fragiles, et 63 % d'entre elles sont **sous-dotées** en médecins généralistes (APL inférieur ou égal à 2,5 consultations par an et par habitant, seuil de l'INSEE et de la DREES), contre 32 % des communes non fragiles (détail dans `05_indice`). Il complète aussi la limite « présence, pas accessibilité » : contrairement à la BPE, il tient compte des médecins des communes voisines.
+
+Source du seuil : [Insee Analyses Auvergne-Rhône-Alpes n° 187](https://www.insee.fr/fr/statistiques/fichier/8307592/ar_ina_187.pdf).
 
 ## Niveaux de fragilité
 
@@ -64,12 +67,12 @@ Le seuil se base sur la situation réelle, et pas seulement sur le score : Beauc
 ## Résultats clés
 
 - **175 communes fragiles** sur 512, soit **1 commune sur 3**.
-- **94 245 habitants** vivent dans une commune fragile, soit **7,3%** de la population de l'Isère (1,9% « en perte » et 5,4% « sans service »).
+- **94 245 habitants** vivent dans une commune fragile, soit **7,3 %** de la population de l'Isère (1,9 % « en perte » et 5,4 % « sans service »).
 - Les communes fragiles sont **très petites** : environ 540 habitants en moyenne.
 - **16 communes ont perdu leur dernier service** entre 2020 et 2025 (indice de 100).
 - **163 communes** n'ont aucun des 6 services en 2025 (172 en 2020).
 - **63 services perdus** dans **58 communes** entre 2020 et 2025.
-- Taux de perte par service : boulangerie 8,8%, médecin 8,3%, commerce alimentaire 8,2%, station-service 1,9%, pharmacie 0,6%, service postal 0,4%.
+- Taux de perte par service : boulangerie 8,8 %, médecin 8,3 %, commerce alimentaire 8,2 %, station-service 1,9 %, pharmacie 0,6 %, service postal 0,4 %.
 
 ## Vérifications effectuées
 

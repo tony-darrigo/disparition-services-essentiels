@@ -45,9 +45,9 @@ Mesurer la fragilité des communes face à la disparition des services essentiel
 
 ![Tableau de bord](dashboard/apercu_tableau_de_bord.png)
 
-- **175 communes sur 512** sont fragiles (1 sur 3), où vivent **94 245 habitants** (7,3% de la population de l'Isère).
-- La fragilité est **rurale** : 18,4% des habitants des communes rurales vivent dans une commune fragile, contre 7,3% en moyenne en Isère. Aucune commune urbaine dense n'est fragile, mais 12 communes urbaines intermédiaires le sont.
-- Les services les plus touchés entre 2020 et 2025 sont la **boulangerie (8,8%)**, le **médecin généraliste (8,3%)** et le **commerce alimentaire (8,2%)**.
+- **175 communes sur 512** sont fragiles (1 sur 3), où vivent **94 245 habitants** (7,3 % de la population de l'Isère).
+- La fragilité est **rurale** : 18,4 % des habitants des communes rurales vivent dans une commune fragile, contre 7,3 % en moyenne en Isère. Aucune commune urbaine dense n'est fragile, mais 12 communes urbaines intermédiaires le sont.
+- Les services les plus touchés entre 2020 et 2025 sont la **boulangerie (8,8 %)**, le **médecin généraliste (8,3 %)** et le **commerce alimentaire (8,2 %)**.
 - **16 communes** ont perdu leur dernier service essentiel.
 - **Des résultats vérifiés** : le classement est confirmé par une source indépendante (les communes fragiles ont 2 fois plus souvent un faible accès aux médecins), et il change peu avec d'autres pondérations (174 à 184 communes fragiles au lieu de 175).
 
@@ -58,7 +58,7 @@ La fiche projet (`docs/fiche_projet.docx`) fixait le cadre de départ. Elle est 
 | Prévu dans la fiche | Réalisé | Pourquoi | Détail |
 | --- | --- | --- | --- |
 | Pertes de services depuis **2015** | Période **2020-2025** | Le médecin et la pharmacie n'ont pas de données en 2015 dans la BPE | `02_collecte`, `services_essentiels.md` |
-| Indice combinant 3 éléments, dont l'**accès aux médecins (APL)** | Indice à 2 éléments : services absents (60%) et services perdus (40%) | L'APL ne concerne qu'un service sur six, n'a pas de dynamique et ne se mesure pas sur la même échelle. Il sert de **validation externe** : les communes fragiles ont un accès aux médecins nettement plus faible | `indice_fragilite.md`, `05_indice` |
+| Indice combinant 3 éléments, dont l'**accès aux médecins (APL)** | Indice à 2 éléments : services absents (60 %) et services perdus (40 %) | L'APL ne concerne qu'un service sur six, n'a pas de dynamique et ne se mesure pas sur la même échelle. Il sert de **validation externe** : les communes fragiles ont un accès aux médecins nettement plus faible | `indice_fragilite.md`, `05_indice` |
 | Services à définir | **6 services** ; la banque est écartée | L'INSEE diffuse la banque « avec réserve », et sa hausse (+453 communes) contredit les fermetures observées | `services_essentiels.md` |
 | Taux de perte **par commune** | Gardé dans l'indice (c'est **B**), complété par un taux de perte **par service** | Le taux par service montre **quels** services disparaissent (boulangerie, médecin, commerce alimentaire) | `05_indice`, tableau de bord |
 | Population au-dessus d'un **seuil** de fragilité | Seuil fixé à **60** | C'est le score d'une commune sans aucun service : « fragile » = aussi mal ou plus mal lotie. Un test de sensibilité montre que le résultat change peu avec d'autres pondérations (174 à 184 communes) | `indice_fragilite.md`, `05_indice` |
