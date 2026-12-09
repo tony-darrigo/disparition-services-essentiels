@@ -1,6 +1,6 @@
 """Pipeline du projet : prépare le dataset final des 512 communes de l'Isère et le range dans data/processed/.
 
-A lancer depuis le dossier notebooks/ :  %run ../scripts/pipeline.py
+À lancer depuis le dossier notebooks/ :  %run ../scripts/pipeline.py
 Il lit la table des services produite par 03_requetes et les sources de data/raw/, puis écrit dataset_communes_38.csv.
 Il s'arrête sans rien enregistrer si un contrôle échoue (voir pipeline.log).
 Étapes suivantes : relancer 05_indice (indice et niveaux), puis scripts/charger_base.py (base MySQL).
