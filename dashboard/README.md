@@ -58,11 +58,17 @@ COALESCE(
     CALCULATE(COUNTROWS(communes), communes[nb_services_2025] = 0, communes[nb_services_perdus] > 0),
     0
 )
+
+Communes au total =
+CALCULATE(COUNTROWS(communes), REMOVEFILTERS(communes[niveau]))
+
+Population totale =
+CALCULATE(SUM(communes[population]), REMOVEFILTERS(communes[niveau]))
 ```
 
 Trois fonctions évitent des erreurs d'affichage :
 - **`KEEPFILTERS`** : dans `CALCULATE`, un filtre sur la colonne `niveau` **remplace** le filtre du segment « Niveau » au lieu de s'y ajouter. Sans `KEEPFILTERS`, le segment « Fragile – en perte » affichait toujours 175 communes, et une part de 383,7 %.
-- **`REMOVEFILTERS(communes[niveau])`** : la part est toujours calculée sur la population de **tous** les niveaux. Le filtre sur le type de commune, lui, reste appliqué : avec « Rural », on obtient la part de la population **rurale**.
+- **`REMOVEFILTERS(communes[niveau])`** : la part, et les repères « sur un total de… » des cartes KPI (`Communes au total`, `Population totale`), sont toujours calculés sur **tous** les niveaux. Sans lui, le segment « Fragile – en perte » afficherait « 28 sur un total de 28 ». Le filtre sur le type de commune, lui, reste appliqué : avec « Rural », on obtient « 163 sur un total de 397 ».
 - **`COALESCE(…, 0)`** : affiche 0 au lieu d'une case vide quand aucune commune ne correspond (par exemple « Urbain dense »).
 
 ### Vérification avec les segments
@@ -83,13 +89,13 @@ Trois fonctions évitent des erreurs d'affichage :
 | Visuel | Contenu | Choix |
 |---|---|---|
 | 2 segments | Niveau, Type de commune | Vignettes horizontales, compactes |
-| 5 cartes KPI | Communes fragiles, habitants concernés, part de la population, communes passées à zéro service, boulangeries perdues | Titres courts, valeurs recalculées selon les filtres (sauf la carte boulangeries) |
-| Carte Azure Maps | Les 512 communes colorées par niveau, taille selon la population | Fond gris clair pour faire ressortir les communes fragiles |
-| Barres horizontales | Taux de perte par service | Triées par ordre décroissant, avec étiquettes |
+| 5 cartes KPI | Communes fragiles, habitants concernés, part de la population, communes passées à zéro service, boulangeries perdues | Titres courts, valeurs recalculées selon les filtres (sauf la carte boulangeries) ; un repère sous les communes et les habitants (« sur un total de 512 »), pour donner un point de comparaison |
+| Carte Azure Maps | Les 175 communes fragiles, colorées par niveau | Points de même taille ; les communes non fragiles sont retirées de la carte pour ne pas masquer les fragiles (la comparaison reste visible dans le graphique par type et dans les cartes KPI). Une taille selon la population aurait mis en avant les grandes villes, qui ne sont pas fragiles |
+| Barres horizontales | Taux de perte par service | Triées par ordre décroissant, avec étiquettes ; les 3 services du quotidien (plus de 8 % de pertes) en gris foncé, les autres en gris clair. Le rouge n'est pas utilisé ici, car il signifie déjà « fragile – en perte » dans le rapport |
 | Barres empilées à 100 % | Niveau de fragilité par type de commune | 100 % plutôt que des valeurs brutes : les communes rurales sont bien plus nombreuses, on compare donc des **proportions** |
 | Tableau | Les 175 communes fragiles | Trié par indice décroissant ; barres de données sur une **échelle fixe de 0 à 100**, pour qu'une commune à 60 ne paraisse pas « vide » ; une colonne « Accès médecins (APL) », hors indice, en lecture complémentaire (voir `docs/indice_fragilite.md`) |
 
-**Couleurs** : un niveau garde la même couleur dans tout le rapport (rouge = fragile en perte, orange = fragile sans service, gris = non fragile).
+**Couleurs** : un niveau garde la même couleur dans tout le rapport : rouge sombre `#9E1B12` = fragile en perte, orange clair `#EFA13A` = fragile sans service, gris clair `#C4C9CF` = non fragile.
 
 ## Ce que montre le rapport
 
