@@ -7,6 +7,7 @@ beautifulsoup4==4.15.0
 openpyxl==3.1.5
 SQLAlchemy==2.0.51
 PyMySQL==1.2.4
+pandas-gbq==0.35.4
 python-dotenv==1.2.1
 fastapi==0.165.0
 uvicorn==0.40.0

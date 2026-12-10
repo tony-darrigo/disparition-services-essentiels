@@ -18,6 +18,8 @@ Mesurer la fragilité des communes face à la disparition des services essentiel
 | APL des médecins généralistes, DREES | Fichier Excel, téléchargé à la main (page dynamique, téléchargement interdit aux robots) | Accès aux médecins par commune, de 2022 à 2024 |
 | Coordonnées des communes de l'Isère, geo.api.gouv.fr | API, interrogée par le code | Centre de chaque commune (latitude, longitude), pour la carte du tableau de bord |
 
+La BPE nationale (2,26 millions de lignes) est aussi chargée dans **BigQuery**, un système big data, pour l'interroger en SQL à l'échelle de toute la France (`03b_bigquery`).
+
 ## 3. L'organisation du dépôt
 
 - `data/raw/` : les données brutes, telles que reçues, jamais modifiées
@@ -49,6 +51,7 @@ Mesurer la fragilité des communes face à la disparition des services essentiel
 - La fragilité est **rurale** : 18,4 % des habitants des communes rurales vivent dans une commune fragile, contre 7,3 % en moyenne en Isère. Aucune commune urbaine dense n'est fragile, mais 12 communes urbaines intermédiaires le sont.
 - Les services les plus touchés entre 2020 et 2025 sont la **boulangerie (8,8 %)**, le **médecin généraliste (8,3 %)** et le **commerce alimentaire (8,2 %)**.
 - **16 communes** ont perdu leur dernier service essentiel.
+- **À l'échelle nationale**, l'Isère perd moins de services que la moyenne (5,1 % entre 2020 et 2025, contre 6,6 % en France, 73e département sur 101). Ce chiffre départemental masque pourtant 175 communes fragiles : c'est pourquoi l'indice est calculé par commune.
 - **Des résultats vérifiés** : le classement est confirmé par une source indépendante (les communes fragiles ont 2 fois plus souvent un faible accès aux médecins), et il change peu avec d'autres pondérations (174 à 184 communes fragiles au lieu de 175).
 
 ## 6. Ce qui a changé depuis la fiche projet
@@ -65,6 +68,7 @@ La fiche projet (`docs/fiche_projet.docx`) fixait le cadre de départ. Elle est 
 | Un seul niveau « fragile » | **Deux niveaux** : « en perte » et « sans service » | Les deux situations n'appellent pas le même type d'aide : agir vite ou trouver des solutions durables | `indice_fragilite.md` |
 | 4 sources | **5 sources** | Les coordonnées des communes ont été ajoutées pour la carte du tableau de bord | `02_collecte` |
 | Collecte par fichiers et API | **Scraping** ajouté pour la BPE | Le code lit la page INSEE pour trouver le lien du fichier, au lieu d'une adresse écrite en dur : la collecte résiste à un changement de nom du fichier. L'APL reste téléchargée à la main : la page de la DREES est dynamique et son `robots.txt` interdit le téléchargement aux robots | `02_collecte` |
+| Stockage dans MySQL | MySQL, **et BigQuery** pour la BPE nationale | Le projet n'utilise que l'Isère, mais la BPE couvre toute la France : BigQuery permet de stocker le fichier national et d'en extraire par SQL ce dont on a besoin. Il situe l'Isère parmi les départements, et confirme les chiffres de MySQL | `03b_bigquery` |
 
 ## 7. Reproduire le projet
 
@@ -73,6 +77,7 @@ La fiche projet (`docs/fiche_projet.docx`) fixait le cadre de départ. Elle est 
 - **Python 3.14** (projet réalisé avec Anaconda) et **JupyterLab**
 - **MySQL Server** en local (port 3306), avec un compte administrateur (par exemple `root`)
 - **Power BI Desktop**, seulement pour ouvrir ou reconstruire le tableau de bord
+- **Un compte Google Cloud** avec BigQuery (le bac à sable gratuit suffit), seulement pour `03b_bigquery`. Il faut y créer un dataset `bpe_france` (emplacement : UE), et remplacer `PROJET` par l'identifiant de son propre projet.
 
 ### Installation
 
@@ -98,11 +103,14 @@ Les notebooks se lancent depuis le dossier `notebooks/`, dans cet ordre, avec **
 | --- | --- | --- |
 | 1 | `02_collecte` | Les 5 sources dans `data/raw/` |
 | 2 | `03_requetes` | La base de travail `services_38`, puis les fichiers des services par commune et de la présence des services dans `data/processed/` |
+| 2 bis | `03b_bigquery` (facultatif) | La BPE nationale dans BigQuery, l'extraction de l'Isère comparée à MySQL et le classement des départements (`bigquery_*.csv` dans `data/raw/`) |
 | 3 | `04_preparation` | Le dataset final des 512 communes (`dataset_communes_38.csv`), aussi recréé par `scripts/pipeline.py` |
 | 4 | `05_indice` | L'indice, les niveaux et les vérifications (`indice_fragilite_communes.csv`) |
 | 5 | `06_base` | La base finale `fragilite_isere`, aussi reconstruite par `scripts/charger_base.py` |
 | 6 | `07_api` | Le compte `analyste`, la clé d'API, puis les tests de toutes les routes |
 | 7 | Power BI | Le tableau de bord, alimenté par l'API (voir `dashboard/README.md`) |
+
+`03b_bigquery` est facultatif : il demande un compte Google, et aucun autre notebook n'utilise ses résultats. La chaîne principale reste donc reproductible sans compte Google.
 
 **Deux bases MySQL** : `services_38` est la base **de travail** de la séquence 3 (la BPE brute, pour les requêtes d'exploration). `fragilite_isere` est la base **finale**, modélisée, que lisent l'API et le tableau de bord.
 
@@ -119,6 +127,7 @@ Les notebooks se lancent depuis le dossier `notebooks/`, dans cet ordre, avec **
 | [Indice de fragilité](docs/indice_fragilite.md) | La formule, les choix de pondération, les niveaux, les résultats et les vérifications |
 | [02_collecte](notebooks/02_collecte.ipynb) | Collecte des 5 sources (fichiers, API, scraping), téléchargées une seule fois |
 | [03_requetes](notebooks/03_requetes.ipynb) | Chargement dans MySQL et requêtes SQL sur les services |
+| [03b_bigquery](notebooks/03b_bigquery.ipynb) | La BPE nationale dans BigQuery : chargement, requêtes SQL, contrôle avec MySQL et comparaison des départements |
 | [04_preparation](notebooks/04_preparation.ipynb) | Nettoyage, homogénéisation, jointure et contrôles : dataset final des 512 communes |
 | [05_indice](notebooks/05_indice.ipynb) | Taux de perte, indice de fragilité, niveaux et population concernée |
 | [pipeline.py](scripts/pipeline.py) | Le pipeline qui recrée le dataset final en une commande |
