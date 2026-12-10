@@ -62,7 +62,7 @@ Les deux groupes fragiles **ne sont pas hiérarchisés**. Ils n'appellent pas le
 - **en perte** : agir vite (aider une reprise, soutenir le dernier commerce, attirer un médecin) ;
 - **sans service** : solutions durables (services itinérants, transport, France Services).
 
-Le seuil se base sur la situation réelle, et pas seulement sur le score : Beaucroissant a un indice de 60 mais garde 2 services. Elle est donc classée « en perte », et non « sans service ».
+Le niveau se décide sur la situation réelle, et pas seulement sur le score : Beaucroissant a un indice de 60 mais garde 2 services. Elle est donc classée « en perte », et non « sans service ».
 
 ## Résultats clés
 
@@ -83,6 +83,7 @@ Le seuil se base sur la situation réelle, et pas seulement sur le score : Beauc
 - Indice : minimum **0**, maximum **100**.
 - Communes à 60 : **148** = 147 communes sans service + Beaucroissant.
 - Populations : la somme des trois niveaux donne bien **1 298 990** habitants.
+- Robustesse : 174 à 184 communes fragiles avec d'autres pondérations, 175 sans la station-service, et 7,3 % de la population avec la population 2022 (détail dans `05_indice`).
 
 ## Limites
 

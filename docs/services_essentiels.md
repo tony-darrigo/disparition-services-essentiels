@@ -33,7 +33,7 @@ Ce document liste les services utilisés pour calculer l'indice de fragilité de
 
 ## Services écartés et limites
 
-- **Banque (A203)** : l'INSEE la diffuse « avec réserve ». Son évolution (+453 communes en France entre 2020 et 2025) contredit la fermeture des agences observée sur le terrain. Elle est donc retirée de l'indice. Le service postal couvre en partie les besoins bancaires de base.
+- **Banque (A203)** : sa définition officielle (fichier `TYPEQU_evol_25.csv` de l'INSEE, dans `data/raw/`) précise que la catégorie contient des points-contacts administratifs impossibles à distinguer des guichets, et que la déclaration des agences bancaires n'est pas obligatoire. Son évolution (+453 communes en France entre 2020 et 2025) n'est donc pas fiable pour mesurer des fermetures. Elle est retirée de l'indice. Le service postal couvre en partie les besoins bancaires de base.
 - **Infirmier** : aucun code infirmier n'existe dans la BPE en évolution.
 - **École et distributeur de billets** : non disponibles dans la BPE en évolution.
 - **Hypermarché (B104)** : écarté, car il attire des clients de plusieurs communes et ne reflète pas un service de proximité.
@@ -41,3 +41,4 @@ Ce document liste les services utilisés pour calculer l'indice de fragilité de
 - **Centres et maisons de santé (D108, D113)** : pas comptés dans l'indice, mais gardés pour l'analyse. Ils peuvent expliquer pourquoi une commune garde un accès aux soins.
 - **Service postal** : un bureau de poste remplacé par une agence postale communale ou un relais poste compte toujours comme « service postal présent ». L'indice ne voit donc pas cette baisse de qualité du service (horaires réduits, moins d'opérations possibles).
 - **Présence, pas accessibilité** : la BPE indique si un service est présent **dans** la commune, pas s'il est accessible à proximité. Une commune sans médecin peut en avoir un à 5 minutes, dans la commune voisine.
+- **Station-service (B316)** : l'INSEE la diffuse « avec réserve » : seules les stations vendant plus de 500 000 litres de carburant par an sont obligées de se déclarer (précautions d'utilisation de la BPE en évolution, dans `data/raw/`). Les petites stations rurales peuvent donc manquer, et une perte peut n'être qu'un effet de seuil. Elle est **gardée** dans l'indice, car le test le montre : sans elle, l'indice donne toujours 175 communes fragiles (1 commune entre, 1 sort, 7,2 % de la population au lieu de 7,3 %). En Isère, 13 communes ont gagné une station-service et 2 en ont perdu une, ce qui est cohérent avec cet effet de seuil (détail dans `05_indice`).
