@@ -12,10 +12,10 @@ Mesurer la fragilité des communes face à la disparition des services essentiel
 
 | Source | Type | Ce qu'elle apporte |
 | --- | --- | --- |
-| BPE en évolution 2015-2025, INSEE | Fichier CSV dans un zip, téléchargé par le code | Présence ou absence de chaque équipement, par commune |
+| BPE en évolution 2015-2025, INSEE | Fichier CSV dans un zip : lien trouvé par scraping de la page INSEE, puis téléchargé par le code | Présence ou absence de chaque équipement, par commune |
 | Grille communale de densité 2025, INSEE | Fichier Excel, téléchargé par le code | Type de chaque commune (urbaine, intermédiaire, rurale) |
 | Populations des communes de l'Isère, geo.api.gouv.fr | API, interrogée par le code | Nombre d'habitants par commune |
-| APL des médecins généralistes, DREES | Fichier Excel, téléchargé à la main | Accès aux médecins par commune, de 2022 à 2024 |
+| APL des médecins généralistes, DREES | Fichier Excel, téléchargé à la main (page dynamique, téléchargement interdit aux robots) | Accès aux médecins par commune, de 2022 à 2024 |
 | Coordonnées des communes de l'Isère, geo.api.gouv.fr | API, interrogée par le code | Centre de chaque commune (latitude, longitude), pour la carte du tableau de bord |
 
 ## 3. L'organisation du dépôt
@@ -64,6 +64,7 @@ La fiche projet (`docs/fiche_projet.docx`) fixait le cadre de départ. Elle est 
 | Population au-dessus d'un **seuil** de fragilité | Seuil fixé à **60** | C'est le score d'une commune sans aucun service : « fragile » = aussi mal ou plus mal lotie. Un test de sensibilité montre que le résultat change peu avec d'autres pondérations (174 à 184 communes) | `indice_fragilite.md`, `05_indice` |
 | Un seul niveau « fragile » | **Deux niveaux** : « en perte » et « sans service » | Les deux situations n'appellent pas le même type d'aide : agir vite ou trouver des solutions durables | `indice_fragilite.md` |
 | 4 sources | **5 sources** | Les coordonnées des communes ont été ajoutées pour la carte du tableau de bord | `02_collecte` |
+| Collecte par fichiers et API | **Scraping** ajouté pour la BPE | Le code lit la page INSEE pour trouver le lien du fichier, au lieu d'une adresse écrite en dur : la collecte résiste à un changement de nom du fichier. L'APL reste téléchargée à la main : la page de la DREES est dynamique et son `robots.txt` interdit le téléchargement aux robots | `02_collecte` |
 
 ## 7. Reproduire le projet
 
@@ -86,7 +87,7 @@ Le fichier `.env.exemple` liste les 4 variables nécessaires. Le vrai fichier `.
 Les données ne sont pas sur GitHub (trop lourdes) : `data/raw/` et `data/processed/` sont vides après un clonage.
 
 - `02_collecte` télécharge automatiquement 4 des 5 sources. Un fichier déjà présent n'est jamais retéléchargé.
-- **L'APL (DREES) doit être téléchargé à la main** : le lien est dans `02_collecte`. Il faut ranger le fichier sous le nom `data/raw/apl_medecins_generalistes.xlsx`.
+- **L'APL (DREES) doit être téléchargé à la main** : la page du portail est dynamique et son `robots.txt` interdit le téléchargement aux robots. Le lien et le détail sont dans `02_collecte`. Il faut ranger le fichier sous le nom `data/raw/apl_medecins_generalistes.xlsx`.
 - Les résultats du projet ont été calculés sur les fichiers téléchargés les 2 et 7 décembre 2026. Une version plus récente publiée par l'INSEE ou la DREES peut donner des chiffres légèrement différents.
 
 ### Ordre d'exécution
@@ -116,7 +117,7 @@ Les notebooks se lancent depuis le dossier `notebooks/`, dans cet ordre, avec **
 | [Fiche projet](docs/fiche_projet.docx) | Le sujet, la question centrale, les sources et les KPI |
 | [Services essentiels](docs/services_essentiels.md) | Les 6 services retenus, leurs codes BPE, les services écartés et les limites |
 | [Indice de fragilité](docs/indice_fragilite.md) | La formule, les choix de pondération, les niveaux, les résultats et les vérifications |
-| [02_collecte](notebooks/02_collecte.ipynb) | Collecte des 5 sources (fichiers, API), téléchargées une seule fois |
+| [02_collecte](notebooks/02_collecte.ipynb) | Collecte des 5 sources (fichiers, API, scraping), téléchargées une seule fois |
 | [03_requetes](notebooks/03_requetes.ipynb) | Chargement dans MySQL et requêtes SQL sur les services |
 | [04_preparation](notebooks/04_preparation.ipynb) | Nettoyage, homogénéisation, jointure et contrôles : dataset final des 512 communes |
 | [05_indice](notebooks/05_indice.ipynb) | Taux de perte, indice de fragilité, niveaux et population concernée |
