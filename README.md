@@ -107,6 +107,8 @@ Les notebooks se lancent depuis le dossier `notebooks/`, dans cet ordre, avec **
 
 **Si les données sources changent**, il suffit de relancer, dans l'ordre : `02_collecte` → `03_requetes` → `scripts/pipeline.py` → `05_indice` → `scripts/charger_base.py`. L'API et le tableau de bord lisent ensuite automatiquement les nouvelles valeurs (dans Power BI, il faut cliquer sur **Actualiser**).
 
+**Test de reproductibilité** : le 10/12/2026, le dépôt a été cloné dans un dossier vide et exécuté de bout en bout en suivant ce README, avec les mêmes fichiers sources et le même fichier `.env` (pour conserver le compte `analyste` existant). Les 6 notebooks tournent sans erreur, et les 5 fichiers de `data/processed/` sont identiques à ceux du projet.
+
 ## 8. La documentation
 
 | Document | Contenu |
