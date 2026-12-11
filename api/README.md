@@ -37,4 +37,4 @@ Le `.env` ne part jamais sur GitHub. Le fichier `.env.exemple` montre les noms d
 - L'API se connecte avec le compte MySQL `analyste`, en lecture seule (`GRANT SELECT`).
 - Chaque demande doit apporter la clé d'API : sans elle, réponse 401.
 - Les filtres n'acceptent que les valeurs prévues : sinon, réponse 422.
-- Données personnelles : aucune. Toutes les données décrivent des communes.
+- Données personnelles : aucune. Toutes les données décrivent des communes (détail dans `docs/fiche_rgpd.md`).

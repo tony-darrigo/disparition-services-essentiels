@@ -132,6 +132,7 @@ Les notebooks se lancent depuis le dossier `notebooks/`, dans cet ordre, avec **
 | [05_indice](notebooks/05_indice.ipynb) | Taux de perte, indice de fragilité, niveaux et population concernée |
 | [pipeline.py](scripts/pipeline.py) | Le pipeline qui recrée le dataset final en une commande |
 | [Dictionnaire de données](docs/dictionnaire_donnees.md) | Les 4 tables de la base, leurs colonnes, le schéma et les décisions prises |
+| [Fiche RGPD](docs/fiche_rgpd.md) | Pourquoi le projet ne traite aucune donnée personnelle, et les bonnes pratiques appliquées : accès, sécurité, conservation |
 | [06_base](notebooks/06_base.ipynb) | Modélisation, création, alimentation et contrôle de la base MySQL |
 | [creer_tables.sql](sql/creer_tables.sql) | La création de la base fragilite_isere et de ses 4 tables |
 | [charger_base.py](scripts/charger_base.py) | Le script qui reconstruit et contrôle la base en une commande |
