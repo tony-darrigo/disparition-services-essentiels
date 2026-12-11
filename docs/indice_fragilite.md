@@ -44,7 +44,7 @@ La fiche projet prévoyait d'intégrer l'APL (DREES) à l'indice. Il a été éc
 - **Il n'a pas de dynamique.** Il est utilisé pour une seule année (2024), alors que l'indice mesure aussi les pertes entre 2020 et 2025.
 - **Il ne se mesure pas sur la même échelle.** C'est un nombre de consultations par habitant, alors que les autres éléments comptent la présence de services. Les combiner demanderait un choix de pondération supplémentaire, difficile à justifier.
 
-L'APL sert donc de **validation externe** : les communes fragiles ont un APL moyen de 2,35, contre 3,11 pour les communes non fragiles, et 63 % d'entre elles sont **sous-dotées** en médecins généralistes (APL inférieur ou égal à 2,5 consultations par an et par habitant, seuil de l'INSEE et de la DREES), contre 32 % des communes non fragiles (détail dans `05_indice`). Il complète aussi la limite « présence, pas accessibilité » : contrairement à la BPE, il tient compte des médecins des communes voisines.
+L'APL sert donc de **validation externe** : les communes fragiles ont un APL moyen de 2,36, contre 3,11 pour les communes non fragiles, et 63 % d'entre elles sont **sous-dotées** en médecins généralistes (APL inférieur ou égal à 2,5 consultations par an et par habitant, seuil de l'INSEE et de la DREES), contre 32 % des communes non fragiles (détail dans `05_indice`). Il complète aussi la limite « présence, pas accessibilité » : contrairement à la BPE, il tient compte des médecins des communes voisines.
 
 Source du seuil : [Insee Analyses Auvergne-Rhône-Alpes n° 187](https://www.insee.fr/fr/statistiques/fichier/8307592/ar_ina_187.pdf).
 
@@ -94,3 +94,5 @@ Le niveau se décide sur la situation réelle, et pas seulement sur le score : B
 - **Population actuelle**, pas celle de 2020.
 - **Présence, pas accessibilité** : une commune sans médecin peut en avoir un à 5 minutes, dans la commune voisine.
 - **Service postal** : le remplacement d'un bureau de poste par une agence postale communale n'est pas vu comme une perte.
+- **Une perte ne rend pas toujours une commune fragile** : 14 des 17 communes qui ont perdu leur médecin restent « non fragiles », car elles gardent 2 à 5 services. L'indice mesure une fragilité d'ensemble. Le taux de perte par service (`05_indice`, route `/kpi/taux-perte`) montre ces pertes, et la table `presences` de la base garde le détail service par service.
+- **Présence, pas nombre** : la BPE en évolution indique seulement si un service est présent ou absent. Une commune qui passe de 3 médecins à 1 garde la valeur 1 : cette baisse n'est pas vue.

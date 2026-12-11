@@ -3,7 +3,7 @@
 Une ligne par colonne : son nom, son type, ses règles, ce qu'elle veut dire, et d'où elle vient.
 La base est créée par `sql/creer_tables.sql` et remplie par `notebooks/06_base.ipynb` (étape par étape), ou par `scripts/charger_base.py` (en une seule commande, avec les contrôles).
 
-## Schéma de la base
+## Schéma de la base (modèle physique, MPD)
 
 ![Schéma de la base fragilite_isere](schema_base.png)
 
@@ -50,6 +50,7 @@ La base est créée par `sql/creer_tables.sql` et remplie par `notebooks/06_base
 
 Règles de la table : une seule ligne par commune et par service (`UNIQUE (code_commune, id_service)`).
 Une commune qui n'a jamais eu un service n'a pas de ligne pour ce service : elle ne peut pas l'avoir perdu.
+27 lignes valent 0 en 2020 et en 2025 : le service était présent en 2015, puis a disparu avant la période étudiée. Elles ne comptent ni comme présence, ni comme perte.
 
 ## Les décisions prises
 

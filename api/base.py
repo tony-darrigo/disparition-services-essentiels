@@ -10,7 +10,7 @@ load_dotenv(Path(__file__).resolve().parent.parent / ".env")      # le fichier .
 moteur = create_engine(
     URL.create(
         "mysql+pymysql",
-        username="analyste",                                       # le compte créé en séquence 5 : il ne peut que lire
+        username="analyste",                                       # le compte créé par 07_api : il ne peut que lire
         password=os.getenv("MYSQL_ANALYSTE_MOT_DE_PASSE"),
         host="localhost",
         port=3306,
