@@ -30,6 +30,7 @@ La BPE nationale (2,26 millions de lignes) est aussi chargée dans **BigQuery**,
 - `api/` : l'API du projet
 - `dashboard/` : la capture et la documentation du rapport Power BI (le fichier `.pbix` est fourni avec le rendu)
 - `docs/` : la fiche projet et les documents du projet
+- `soutenance/` : le support de soutenance (PowerPoint et PDF de secours)
 
 ## 4. L'avancement
 
@@ -112,7 +113,7 @@ Les notebooks se lancent depuis le dossier `notebooks/`, dans cet ordre, avec **
 
 `03b_bigquery` est facultatif : il demande un compte Google, et aucun autre notebook n'utilise ses résultats. La chaîne principale reste donc reproductible sans compte Google.
 
-**Deux bases MySQL** : `services_38` est la base **de travail** de la séquence 3 (la BPE brute, pour les requêtes d'exploration). `fragilite_isere` est la base **finale**, modélisée, que lisent l'API et le tableau de bord.
+**Deux bases MySQL** : `services_38` est la base **de travail** de l'exploration SQL (`03_requetes`) : elle contient la BPE brute. `fragilite_isere` est la base **finale**, modélisée, que lisent l'API et le tableau de bord.
 
 **Si les données sources changent**, il suffit de relancer, dans l'ordre : `02_collecte` → `03_requetes` → `scripts/pipeline.py` → `05_indice` → `scripts/charger_base.py`. L'API et le tableau de bord lisent ensuite automatiquement les nouvelles valeurs (dans Power BI, il faut cliquer sur **Actualiser**).
 
@@ -139,6 +140,7 @@ Les notebooks se lancent depuis le dossier `notebooks/`, dans cet ordre, avec **
 | [07_api](notebooks/07_api.ipynb) | Démarrage et tests de l'API |
 | [API](api/README.md) | Le mode d'emploi de l'API : lancement, clé, routes et sécurité |
 | [Tableau de bord](dashboard/README.md) | Le rapport Power BI : sources, mesures DAX, visuels, résultats et limites |
+| [Support de soutenance](soutenance/support_soutenance.pdf) | Les 13 diapositives de la présentation, et la diapositive de secours de la démo |
 
 ---
-Tony D'arrigo · Formation Data Analyst & IA · DataSuits
+Tony D'Arrigo · Formation Data Analyst & IA · DataSuits

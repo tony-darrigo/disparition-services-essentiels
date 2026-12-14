@@ -105,7 +105,7 @@ def controler(donnees):
 
 
 def enregistrer(donnees):
-    """Ecrit le dataset final et le résumé par type de commune dans data/processed/."""
+    """Écrit le dataset final et le résumé par type de commune dans data/processed/."""
     resume = donnees.groupby("type_commune", as_index=False).agg(
         nb_communes=("code_commune", "count"),
         population=("population", "sum"),

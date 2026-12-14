@@ -23,7 +23,7 @@ moteur = create_engine(
 def lire(requete, **parametres):
     """Exécute une requête SELECT et renvoie une liste de lignes, chacune sous forme de dictionnaire.
 
-    Les valeurs envoyées par l'utilisateur passent par les parametres (:nom dans la requête),
+    Les valeurs envoyées par l'utilisateur passent par les paramètres (:nom dans la requête),
     jamais collées dans le texte SQL : c'est ce qui protège la base des injections SQL.
     """
     with moteur.connect() as connexion:

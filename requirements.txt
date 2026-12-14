@@ -11,4 +11,4 @@ pandas-gbq==0.35.4
 python-dotenv==1.2.1
 fastapi==0.165.0
 uvicorn==0.40.0
-jupyterlab
+jupyterlab==4.5.9

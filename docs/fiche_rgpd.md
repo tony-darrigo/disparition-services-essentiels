@@ -1,6 +1,6 @@
 # Fiche RGPD · l'indice de fragilité des communes de l'Isère
 
-Le projet ne traite **aucune donnée personnelle**. Cette fiche, établie avec le modèle de la séquence 5, le montre question par question, et liste les bonnes pratiques appliquées quand même.
+Le projet ne traite **aucune donnée personnelle**. Cette fiche, établie avec le modèle de fiche RGPD de la formation, le montre question par question, et liste les bonnes pratiques appliquées quand même.
 
 Une **donnée personnelle** est une information sur une personne physique identifiée ou identifiable, directement (un nom) ou en recoupant plusieurs informations (CNIL). Une adresse IP en est une.
 
@@ -12,7 +12,7 @@ Une **donnée personnelle** est une information sur une personne physique identi
 | **Les personnes concernées** | Aucune. L'unité d'observation est la **commune**, jamais une personne. |
 | **Les données d'origine** | BPE en évolution (INSEE) : présence ou absence de chaque type d'équipement, par commune et par année, sans nom ni adresse. Grille de densité (INSEE) : type et population de chaque commune. APL (DREES) : accès aux médecins et population, par commune. geo.api.gouv.fr : nom, code, population et centre géographique de chaque commune. |
 | **Les données gardées (minimisation)** | Seulement les colonnes utiles à l'indice, décrites dans `dictionnaire_donnees.md`. Les requêtes SQL (MySQL et BigQuery) ne lisent que les colonnes nécessaires, sans `SELECT *`. |
-| **Les données retirées, et pourquoi** | Le **fichier détaillé** de la BPE, qui donne le nom et l'adresse de chaque équipement, n'est pas utilisé : savoir si un service est présent dans la commune suffit. Les colonnes techniques et les services non retenus restent dans les fichiers bruts de `data/raw/`, hors de la base finale. |
+| **Les données retirées, et pourquoi** | Le **fichier détaillé** de la BPE, qui donne la localisation précise de chaque équipement, n'est pas utilisé : savoir si un service est présent dans la commune suffit. Les colonnes techniques et les services non retenus restent dans les fichiers bruts de `data/raw/`, hors de la base finale. |
 | **La pseudonymisation** | Sans objet : aucun identifiant de personne. Le code commune identifie un territoire, pas une personne. |
 | **L'anonymisation** | Les données sont déjà agrégées par l'INSEE et la DREES au niveau de la commune. Seule nuance : dans une petite commune, « un médecin est présent » peut désigner un professionnel connu de tous. Mais l'information dit seulement qu'il y a au moins un médecin, elle est déjà publique (publiée par l'INSEE), et le projet n'ajoute rien sur la personne. |
 | **Qui y accède** | MySQL : le compte administrateur pour construire les bases, et le compte `analyste` en lecture seule (`GRANT SELECT`), seul utilisé par l'API. API : une clé obligatoire (`X-API-Key`), sinon réponse 401. BigQuery : seulement le compte Google du projet, rien n'est partagé. |
