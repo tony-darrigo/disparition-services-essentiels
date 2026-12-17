@@ -45,7 +45,7 @@ La fiche projet prévoyait d'intégrer l'APL (DREES) à l'indice. Il a été éc
 - **Il ne se mesure pas sur la même échelle.** C'est un nombre de consultations par habitant, alors que les autres éléments comptent la présence de services. Les combiner demanderait un choix de pondération supplémentaire, difficile à justifier.
 
 L'APL sert donc de **validation externe** : les communes fragiles ont un APL moyen de 2,36, contre 3,11 pour les communes non fragiles, et 63 % d'entre elles sont **sous-dotées** en médecins généralistes (APL inférieur ou égal à 2,5 consultations par an et par habitant, seuil de l'INSEE et de la DREES), contre 32 % des communes non fragiles (détail dans `05_indice`). Il complète aussi la limite « présence, pas accessibilité » : contrairement à la BPE, il tient compte des médecins des communes voisines.
-12 communes ont un APL de 0 : ce n'est pas une valeur manquante, mais l'absence de consultation de médecin généraliste accessible dans le périmètre retenu par la DREES. Ce sont toutes des communes de montagne isolées (Oisans, Valbonnais, Vercors).
+12 communes ont un APL de 0 : ce n'est pas une valeur manquante, mais l'absence de consultation de médecin généraliste accessible dans le périmètre retenu par la DREES. Ce sont toutes des communes de montagne isolées (Oisans, Valbonnais, Matheysine, Vercors).
 
 Source du seuil : [Insee Analyses Auvergne-Rhône-Alpes n° 187](https://www.insee.fr/fr/statistiques/fichier/8307592/ar_ina_187.pdf).
 
@@ -90,7 +90,7 @@ Le niveau se décide sur la situation réelle, et pas seulement sur le score : B
 
 - **Peu de valeurs possibles** : avec 6 services et au plus 2 pertes, beaucoup de communes ont exactement le même score. L'indice classe des groupes de communes plus qu'il ne départage chaque commune.
 - **Un même score peut recouvrir des situations différentes** (exemple : 60). Le détail des services doit toujours accompagner l'indice.
-- **Très petites communes** : une seule fermeture peut faire passer une commune de 60 à 100.
+- **Très petites communes** : une seule fermeture peut faire passer une commune de 50 à 100.
 - **Le seuil découle de la pondération** : avec un seuil fixé à 50, sans changer la formule, 246 communes seraient fragiles. Ce seuil n'aurait plus de sens précis, puisqu'il ne correspondrait plus au score d'une commune sans service.
 - **Population actuelle**, pas celle de 2020.
 - **Présence, pas accessibilité** : une commune sans médecin peut en avoir un à 5 minutes, dans la commune voisine.

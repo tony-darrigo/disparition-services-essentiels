@@ -93,7 +93,7 @@ Le fichier `.env.exemple` liste les 4 variables nécessaires. Le vrai fichier `.
 Les données ne sont pas sur GitHub (trop lourdes) : `data/raw/` et `data/processed/` sont vides après un clonage.
 
 - `02_collecte` télécharge automatiquement 4 des 5 sources. Un fichier déjà présent n'est jamais retéléchargé.
-- **L'APL (DREES) doit être téléchargé à la main** : la page du portail est dynamique et son `robots.txt` interdit le téléchargement aux robots. Le lien et le détail sont dans `02_collecte`. Il faut ranger le fichier sous le nom `data/raw/apl_medecins_generalistes.xlsx`.
+- **L'APL (DREES) doit être téléchargée à la main** : la page du portail est dynamique et son `robots.txt` interdit le téléchargement aux robots. Le lien et le détail sont dans `02_collecte`. Il faut ranger le fichier sous le nom `data/raw/apl_medecins_generalistes.xlsx`.
 - Les résultats du projet ont été calculés sur les fichiers téléchargés les 2 et 7 décembre 2026. Une version plus récente publiée par l'INSEE ou la DREES peut donner des chiffres légèrement différents.
 
 ### Ordre d'exécution
